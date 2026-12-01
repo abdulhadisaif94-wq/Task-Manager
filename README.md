@@ -26,6 +26,10 @@ A multi-user Task Manager built with **FastAPI**, **Pydantic v2**, and a dark gl
 - **Frontend UI (`program.html`)**
   - Single-page dark glassmorphism interface with one-click password generation, `localStorage` JWT handling, and live task management
 
+<img width="1917" height="871" alt="Screenshot 2026-12-01 120251" src="https://github.com/user-attachments/assets/c5aca370-b618-4bea-aece-310bf69228cf" />
+<img width="1916" height="873" alt="Screenshot 2026-12-01 120234" src="https://github.com/user-attachments/assets/bad55584-025a-4626-85da-e327185cc0a3" />
+
+
 ## Project Structure
 
 ```text
