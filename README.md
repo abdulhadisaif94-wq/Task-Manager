@@ -1,3 +1,9 @@
+![Python](https://shields.io)
+![FastAPI](https://shields.io)
+![Pydantic](https://shields.io)
+![JWT](https://shields.io)
+
+
 # Multi-User Task Manager API & Web App
 
 A multi-user Task Manager built with **FastAPI**, **Pydantic v2**, and a dark glassmorphism frontend (`program.html`). Users can securely sign up, generate strong passwords, log in with JWT Bearer authentication, and manage their own personal tasks with filtering and priority sorting.
