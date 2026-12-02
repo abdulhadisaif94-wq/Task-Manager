@@ -1,12 +1,13 @@
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request, status
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
-import time
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from pathlib import Path as FilePath
-
 from authentication import UserInDB, get_current_user, limiter, router as auth_router
+from fastapi.exceptions import RequestValidationError
+import time
 
 app = FastAPI()
 app.state.limiter = limiter
@@ -25,6 +26,37 @@ async def add_process_time_header(request: Request, call_next):
     print(f"{request.method} {request.url.path} - {process_time:.4f}s")
     return response
 
+@app.exception_handler (StarletteHTTPException)
+def custom_http_exception_handeler (request: Request , exc: StarletteHTTPException):
+    return JSONResponse(
+        status_code = exc.status_code , 
+        content = {
+            "success"     : False            , 
+            "status_code" : exc.status_code  ,
+            "error"       : exc.detail       ,
+            "path"        : request.url.path ,
+        },
+    )
+
+@app.exception_handler (RequestValidationError)
+def validation_exception_handler (request: Request , exc: RequestValidationError) :
+    clean_errors = [
+        {
+         "field"   : str(err["loc"][-1]), 
+         "message" : err["msg"]
+        }
+        for err in exc.errors()
+    ]
+    return JSONResponse (
+        status_code = 422 ,
+        content = {
+            "success"     : False              , 
+            "status_code" : 422                ,
+            "error"      : "Validation Error"  ,
+            "details"     : clean_errors       ,
+            "path"        : request.url.path
+        },
+    )
 
 # 1. Task Models & In-Memory Storage
 class TaskIn(BaseModel):
